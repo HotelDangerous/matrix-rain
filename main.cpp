@@ -1,18 +1,28 @@
 #include <iostream>
-#include <vector>
 #include "streams/stream_character.hpp"
-#include "streams/stream.hpp"
+#include "display/display.hpp"
 
 int main() {
 
-  Stream stream = Stream(20);
+  Display<StreamCharacter> display;
 
-  // Print the stream until all characters are not visible
-  do {
-    // add a new character and print the stream
-    stream.increment();
-    std::cout << stream << std::endl;
-  } while (stream.is_visible());
-  
+  // Fill every cell with a StreamCharacter
+  for (std::size_t y { 0 }; y < display.getHeight(); ++y) {
+    for (std::size_t x { 0 }; x < display.getWidth(); ++x) {
+      display.at(x, y) = StreamCharacter('a');
+    }
+  }
+
+  // Print the grid row by row
+  for (std::size_t y { 0 }; y < display.getHeight(); ++y) {
+    for (std::size_t x { 0 }; x < display.getWidth(); ++x) {
+      const auto& cell = display.at(x, y);
+      if (cell.has_value()) {
+        std::cout << cell.value();
+      }
+    }
+    std::cout << '\n';
+  }
+
   return 0;
 }
